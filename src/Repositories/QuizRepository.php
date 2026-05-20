@@ -15,7 +15,7 @@ class QuizRepository
         $this->pdo = \DB::connect();
     }
 
-    public function create(Quiz $quiz): bool
+    public function create(Quiz $quiz)
     {
         $stmt = $this->pdo->prepare("INSERT INTO quizzes(title, description, accesscode, teacher_id) 
                                    VALUES (?, ?, ?, ?)");
@@ -28,7 +28,7 @@ class QuizRepository
         ]);
     }
 
-    public function allByTeacher(int $teacherId): array
+    public function allByTeacher(int $teacherId)
     {
         $stmt = $this->pdo->prepare("SELECT * FROM quizzes WHERE teacher_id = ?"
         );
@@ -38,7 +38,7 @@ class QuizRepository
         return $stmt->fetchAll(PDO::FETCH_OBJ);
     }
 
-    public function findById(int $id): ?object
+    public function findById(int $id)
     {
         $stmt = $this->pdo->prepare("SELECT * FROM quizzes WHERE id = ?");
         $stmt->execute([$id]);
@@ -48,7 +48,7 @@ class QuizRepository
         return $quiz ?: null;
     }
 
-    public function findByAccessCode(string $code): ?array
+    public function findByAccessCode(string $code)
     {
         $stmt = $this->pdo->prepare("SELECT * FROM quizzes WHERE accesscode = ?");
         $stmt->execute([$code]);
@@ -58,7 +58,7 @@ class QuizRepository
         return $quiz ?: null;
     }
 
-    public function update(int $id, string $title, string $description): bool
+    public function update(int $id, string $title, string $description)
     {
         $stmt = $this->pdo->prepare(
             "UPDATE quizzes SET title = ?, description = ? WHERE id = ?"
@@ -67,7 +67,7 @@ class QuizRepository
         return $stmt->execute([$title, $description, $id]);
     }
 
-    public function delete(int $id): bool
+    public function delete(int $id)
     {
         $stmt = $this->pdo->prepare("DELETE FROM quizzes WHERE id = ?");
 

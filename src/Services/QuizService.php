@@ -24,21 +24,27 @@ class QuizService
         string $description,
         int $teacherId
     ) {
-
         if (empty($title) || empty($description)) {
-            throw new \Exception("All fields are required");
+            return false;
         }
 
-        $accessCode = $this->generateAccessCode();
+        try {
+            $accessCode = $this->generateAccessCode();
 
-        $quiz = new Quiz(
-            $title,
-            $description,
-            $accessCode,
-            $teacherId
-        );
+            $quiz = new Quiz(
+                $title,
+                $description,
+                $accessCode,
+                $teacherId
+            );
 
-        return $this->repo->create($quiz);
+            if ($this->repo->create($quiz)) {
+                return $accessCode;
+            }
+            return false;
+        } catch (\Throwable $e) {
+            return false;
+        }
     }
 
     public function generateAccessCode(): string
@@ -71,6 +77,19 @@ class QuizService
     public function deleteQuiz(int $id)
     {
         return $this->repo->delete($id);
+    }
+
+    public function getQuizById(int $id): ?object
+    {
+        if ($id <= 0) {
+            return null;
+        }
+
+        try {
+            return $this->repo->findById($id);
+        } catch (\Throwable $e) {
+            return null;
+        }
     }
 
     public function findByAccessCode(string $code): ?array

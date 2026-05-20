@@ -61,4 +61,17 @@ class AnswerRepository
 
         return $stmt->execute([$questionId]);
     }
+   
+
+    public function AfficheST(int $score){
+
+
+    $stmt=$this->pdo->prepare(
+        "SELECT users.name,users.email ,results.score FROM 
+users 
+ JOIN results on users.id=results.student_id"
+    );
+    return $stmt->execute([$score]);
+    }
 }
+
